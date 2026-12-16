@@ -274,17 +274,20 @@
   }
   function dizer(m, mau) { estado.textContent = m; estado.classList.toggle('mau', !!mau); }
 
-  // Para browsers sem ClipboardItem: copia a partir de um bloco selecionado
-  function copiarAntigo(html) {
-    var d = document.createElement('div'), ok = false;
+  // Para browsers sem ClipboardItem, ou que o recusem: o evento «copy» leva o HTML tal como está
+  function copiarAntigo(html, simples) {
+    var d = document.createElement('div'), ok = false, levou = false;
+    function ao(e) { e.preventDefault(); e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', simples); levou = true; }
     d.contentEditable = 'true'; d.innerHTML = html;
     d.style.cssText = 'position:fixed;left:-9999px;top:0;width:600px;background:#fff';
     document.body.appendChild(d);
     var r = document.createRange(), s = getSelection();
     r.selectNodeContents(d); s.removeAllRanges(); s.addRange(r);
+    document.addEventListener('copy', ao);
     try { ok = document.execCommand('copy'); } catch (e) {}
+    document.removeEventListener('copy', ao);
     s.removeAllRanges(); d.remove();
-    return ok;
+    return ok && levou;
   }
 
   var volta;
@@ -307,7 +310,7 @@
       })]);
       copiada();
     } catch (e) {
-      if (copiarAntigo(html)) copiada();
+      if (copiarAntigo(html, simples)) copiada();
       else dizer('O browser não deixou copiar. Experimente no Chrome ou no Edge.', true);
     }
   });
