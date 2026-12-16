@@ -256,6 +256,12 @@
 (function () {
   // O banner fica sempre neste endereço. Em janeiro basta trocar o ficheiro banner.png (manter 1200x300).
   var BANNER = 'https://gabrieljvrr.github.io/assinatura-avenidas/banner.png';
+  // Aviso legal, tal como o José Lobo o enviou a 16 Dez 2026
+  var AVISO = [
+    'Antes de imprimir esta mensagem, pense no meio ambiente.',
+    'Este e-mail, assim como os ficheiros eventualmente anexos, é reservado aos seus destinatários, e pode conter informação confidencial ou estar sujeito a restrições legais. Se não é o seu destinatário ou se recebeu esta mensagem por motivo de erro, solicitamos que não faça qualquer uso ou divulgação do seu conteúdo e proceda à eliminação permanente da mensagem e respetivos anexos.',
+    'Avenidas Invertidas, Lda. | R. Poeta Bocage, 5, Loja E 1600-581 Lisboa | Capital Social 50 000 € | C.R.C.L. e Contribuinte 514 074 639'
+  ];
   var $ = function (id) { return document.getElementById(id); };
   var nome = $('nome'), cargo = $('cargo'), marca = $('marca'), reuniao = $('reuniao');
   var previa = $('previa'), estado = $('estado'), botao = $('copiar'), txt = $('copiar-txt');
@@ -282,7 +288,8 @@
     if (url) h += '<tr><td style="padding-top:4px"><a href="' + esc(url) + '" style="display:inline-block;background-color:#15284c;color:#ffffff;padding:6px 12px;border-radius:4px;text-decoration:none;font-size:11px;' + f + '">Marcar reunião</a></td></tr>';
     return h + '</tbody></table>' +
       '<table cellpadding="0" cellspacing="0" border="0" style="margin-top:16px;width:100%;max-width:480px"><tbody><tr><td>' +
-      '<img src="' + banner + '" alt="Avenidas Group" width="480" style="display:block;width:100%;max-width:480px;height:auto;border:0"></td></tr></tbody></table>';
+      '<img src="' + banner + '" alt="Avenidas Group" width="480" style="display:block;width:100%;max-width:480px;height:auto;border:0"></td></tr>' +
+      AVISO.map(function (p, i) { return '<tr><td style="' + f + 'font-size:10px;line-height:1.45;color:#6b7280;padding-top:' + (i ? 6 : 12) + 'px">' + esc(p) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
   function linhaCargo(c) { return c + ' | ' + marca.value; }
 
@@ -335,7 +342,7 @@
   botao.addEventListener('click', async function () {
     if (!validar()) return;
     var n = limpo(nome), l = linhaCargo(limpo(cargo)), u = link();
-    var html = assinatura(n, l, u, BANNER), simples = n + '\n' + l + (u ? '\n' + u : '');
+    var html = assinatura(n, l, u, BANNER), simples = n + '\n' + l + (u ? '\n' + u : '') + '\n\n' + AVISO.join('\n\n');
     try {
       await navigator.clipboard.write([new ClipboardItem({
         'text/html': new Blob([html], { type: 'text/html' }),
