@@ -83,7 +83,8 @@
   .junto { white-space: nowrap; }
 
   /* Chao de neve: os passos */
-  .guia { padding: 40px 0 72px; scroll-margin-top: 0; }
+  /* sobe 3px para tapar a emenda com a colina */
+  .guia { position: relative; margin-top: -3px; background: #fff; padding: 43px 0 72px; }
   .guia .caixa { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px 84px; align-items: start; }
   .escolha { display: grid; gap: 22px; }
   .escolha h2 { font-size: clamp(28px, 3.1vw, 38px); line-height: 1.12; color: var(--azul); }
